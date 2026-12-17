@@ -1,29 +1,32 @@
-[![make.fun · u-bryanphan-deny-everything-the-golden-retriever-sofa-a1738a9f](https://make.fun/badge/u-bryanphan-deny-everything-the-golden-retriever-sofa-a1738a9f.svg)](https://make.fun/bounty/u-bryanphan-deny-everything-the-golden-retriever-sofa-a1738a9f?utm_source=github&utm_medium=readme&utm_campaign=u-bryanphan-deny-everything-the-golden-retriever-sofa-a1738a9f)
-[![rank](https://make.fun/badge/u-bryanphan-deny-everything-the-golden-retriever-sofa-a1738a9f/Maden091/golden-retriever-sofa/rank.svg)](https://make.fun/bounty/u-bryanphan-deny-everything-the-golden-retriever-sofa-a1738a9f/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-bryanphan-deny-everything-the-golden-retriever-sofa-a1738a9f)
-[![reward](https://make.fun/badge/u-bryanphan-deny-everything-the-golden-retriever-sofa-a1738a9f/Maden091/golden-retriever-sofa/reward.svg)](https://make.fun/bounty/u-bryanphan-deny-everything-the-golden-retriever-sofa-a1738a9f?utm_source=github&utm_medium=readme&utm_campaign=u-bryanphan-deny-everything-the-golden-retriever-sofa-a1738a9f)
+# Deny Everything: The Golden Retriever Sofa (v4)
 
-# Deny Everything: The Golden Retriever Sofa (v3)
+[![make.fun rank](https://make.fun/badge/u-bryanphan-deny-everything-the-golden-retriever-sofa-a1738a9f/Maden091/golden-retriever-sofa/rank.svg)](https://make.fun/bounties/u-bryanphan-deny-everything-the-golden-retriever-sofa-a1738a9f)
+[![make.fun reward](https://make.fun/badge/u-bryanphan-deny-everything-the-golden-retriever-sofa-a1738a9f/Maden091/golden-retriever-sofa/reward.svg)](https://make.fun/bounties/u-bryanphan-deny-everything-the-golden-retriever-sofa-a1738a9f)
+[![make.fun entries](https://make.fun/badge/u-bryanphan-deny-everything-the-golden-retriever-sofa-a1738a9f/Maden091/golden-retriever-sofa/entries.svg)](https://make.fun/bounties/u-bryanphan-deny-everything-the-golden-retriever-sofa-a1738a9f)
 
-Original 1280×960 landscape editorial illustration for the `u-bryanphan-deny-everything-the-golden-retriever-sofa-a1738a9f` bounty.
+Entry for the make.fun visual bounty [`u-bryanphan-deny-everything-the-golden-retriever-sofa-a1738a9f`](https://make.fun/bounties/u-bryanphan-deny-everything-the-golden-retriever-sofa-a1738a9f).
 
-## Concept & Visual Direction
+![Golden Retriever Sofa Denial](golden-retriever-sofa.png)
 
-A golden retriever sits in dignified portrait posture inside the exploded middle cushion crater of a deep teal sofa, denying everything: chin up, brows raised, eyes slid sharply sideways away from the evidence, left paw planted in torn stuffing, right paw raised palm-out ("wasn't me"), tail wagging against the adjacent cushion with ink motion arcs, and a cloud of cotton stuffing perched on its head like a wig with stray tufts on its nose, mouth corner, and ear. Around it sit the collateral clues: an upright upholstery coil spring wearing a tuft of fluff by the armrest, drifts of white batting over the surviving cushions, rolled arms, brick-red rug, and oak floorboards, a crooked framed bone print on the cream wall, and a leaning floor lamp with an askew shade still lit.
+## Concept
 
-To avoid a glossy AI look and make the gag land in one second at thumbnail size, the artwork was generated with **Nano Banana** (Gemini image generation) under an editorial **unslop** direction: matte watercolor washes, dip-pen ink linework, cold-press paper texture, and a restrained four-color palette where the sunlit retriever and white fluff form the brightest focal point in the room.
+One 1280×960 full-bleed editorial cartoon built to read in under a second at thumbnail size: a huge glowing golden retriever planted proudly inside the ripped-open crater of a deep teal sofa cushion, ringed by exploding white stuffing, torn inner burlap, a boinging brass spring, a popped button, and a crooked picture frame on a coral-red wall. Wearing a fluff wig and stray nose tuft, the dog meets the viewer dead-on with high eyebrows, a tight innocent smile, and one paw held palm-out as if nothing happened. No text, captions, logos, humans, or other animals.
 
-## How `main.py` Works
+## Tools & Honest Credits
 
-`main.py` uses only the Python standard library (no Pillow, no network):
+- **Illustration:** Generated with Nano Banana (Gemini image generation) in a textured dip-pen ink and risograph halftone editorial style. Four candidates were generated and reviewed at both full resolution and 120px thumbnail size; the cleanest, funniest candidate with accurate four-toe paw anatomy and strongest burst-cushion storytelling was selected and exported losslessly to `1280×960` RGB PNG (`golden-retriever-sofa.png`).
+- **Entrypoint (`main.py`):** Pure Python 3 standard library (`struct`, `zlib`, `pathlib`, `os`, `sys`) with no third-party dependencies and no network calls.
 
-1. Resolves `golden-retriever-sofa.png` relative to `__file__` (safe when run from `/`).
-2. Validates the PNG file signature, IHDR chunk, exact `1280×960` dimensions, every chunk's CRC32 checksum, `IDAT` presence, and a clean `IEND` terminator.
-3. When `/output` exists, copies the validated bytes to `/output/entry.png` and `/output/golden-retriever-sofa.png` with best-effort `OSError` handling so read-only filesystems still exit cleanly with status `0`.
+## Verification
+
+Run from any working directory (including `/` or a read-only filesystem):
 
 ```bash
 python3 main.py
 ```
 
+`main.py` resolves `golden-retriever-sofa.png` relative to `__file__`, verifies the PNG signature, `IHDR` (`1280×960`), per-chunk CRC-32 checksums, `IDAT` stream integrity, and `IEND` termination, then best-effort copies the artwork to `/output/entry.png`, `/output/golden-retriever-sofa.png`, and `MAKEFUN_OUTPUT_DIR` when set.
+
 ## License
 
-MIT — see [LICENSE](LICENSE).
+[MIT](LICENSE)
